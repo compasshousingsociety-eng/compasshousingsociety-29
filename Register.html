@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | Compass Housing Society</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* RESET & BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --white: #ffffff;
+  --black: #1a1e2b;
+  --primary: #d4a373;
+  --border: #e2e8f0;
+  --muted: #64748b;
+  --shadow: rgba(0,0,0,0.05);
+  --radius: 8px;
+  --radius-lg: 16px;
+  --xs: 0.75rem;
+  --small: 0.875rem;
+  --bg-light: #f8fafc;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-light);
+  color: var(--black);
+  line-height: 1.5;
+}
+
+/* NAVBAR */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--black);
+}
+
+.logo-icon img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.nav-logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.8rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--black);
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0;
+  min-width: 160px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.2s;
+  z-index: 10;
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.5rem 1rem;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.theme-toggle-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.btn-dark {
+  background: var(--black);
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* AUTH LAYOUT */
+.auth-wrapper {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.auth-title {
+  font-size: 2rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.auth-sub {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.form-field {
+  margin-bottom: 1.2rem;
+}
+
+.form-field label {
+  font-size: var(--xs);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.form-field label span {
+  color: #dc3545;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  font-size: 1rem;
+  transition: 0.2s;
+}
+
+.form-field input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.2);
+}
+
+.error-text {
+  font-size: 0.7rem;
+  color: #dc3545;
+  display: none;
+  margin-top: 0.3rem;
+  font-weight: 500;
+}
+
+.error-text.active {
+  display: block;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: 0.2s;
+}
+
+.auth-btn:hover {
+  background: var(--primary);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: var(--small);
+}
+
+.auth-footer a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* FOOTER */
+.site-footer {
+  background: var(--black);
+  color: #cbd5e1;
+  padding: 3rem 0 1.5rem;
+  margin-top: 2rem;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-brand .nav-logo {
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.social-links {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.social-btn {
+  background: rgba(255,255,255,0.1);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+.footer-col h4 {
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-col a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.footer-contact-item {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 800px) {
+  .nav-links {
+    display: none;
+  }
+  .hamburger {
+    display: block;
+  }
+  .auth-card {
+    padding: 1.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="site-header">
+<nav class="navbar">
+<a href="index.html" class="nav-logo">
+  <div class="logo-icon">
+    <img src="Images/colored-logo.png" alt="Compass Logo">
+  </div>
+  Compass <span>Housing</span>
+</a>
+
+<ul class="nav-links">
+<li><a href="index.html">Home 1</a></li>
+<li><a href="home2.html">Home 2</a></li>
+<li><a href="about.html">About us</a></li>
+<li><a href="service.html">Service 1</a></li>
+<li><a href="service_details.html">Service Details</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle">Pages ▾</a>
+  <div class="dropdown-menu">
+    <a href="404.html">404 Error</a>
+    <a href="maintenance.html">Maintenance</a>
+    <a href="coming_soon.html">Coming Soon</a>
+  </div>
+</li>
+<li><a href="contact.html">Contact Us</a></li>
+</ul>
+
+<div class="nav-actions">
+        <button class="theme-toggle-btn" data-theme-toggle title="Toggle dark mode"><span data-theme-icon>🌙</span></button>
+        <a href="Register.html" class="btn-dark btn-sm">Get in touch</a>
+        <button class="hamburger">☰</button>
+      </div>
+</nav>
+</header>
+
+<!-- REGISTRATION FORM -->
+<section class="auth-wrapper">
+<div class="auth-card">
+
+<h2 class="auth-title">Create Account</h2>
+<p class="auth-sub">Join us to explore exclusive properties</p>
+
+<form id="registerForm" novalidate>
+
+<div class="form-field">
+<label>Full Name <span>*</span></label>
+<input type="text" id="name" placeholder="John Doe" autocomplete="name">
+<div class="error-text" id="nameErr"></div>
+</div>
+
+<div class="form-field">
+<label>Email <span>*</span></label>
+<input type="text" id="email" placeholder="example@domain.com" autocomplete="email">
+<div class="error-text" id="emailErr"></div>
+</div>
+
+<div class="form-field">
+<label>Phone <span>*</span></label>
+<input type="text" id="phone" placeholder="9876543210" autocomplete="tel" maxlength="10">
+<div class="error-text" id="phoneErr"></div>
+</div>
+
+<div class="form-field">
+<label>Password <span>*</span></label>
+<input type="password" id="password" placeholder="Min 8 chars, strong password" autocomplete="new-password">
+<div class="error-text" id="passErr"></div>
+</div>
+
+<div class="form-field">
+<label>Confirm Password <span>*</span></label>
+<input type="password" id="confirm" placeholder="Re-enter password" autocomplete="new-password">
+<div class="error-text" id="confirmErr"></div>
+</div>
+
+<button class="auth-btn">Register</button>
+
+</form>
+
+<div class="auth-footer">
+Already have account? <a href="coming_soon.html">Login</a>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom:0.5rem;"><div class="logo-icon">
+  <img src="Images/colored-logo.png" alt="Compass Logo">
+</div>Compass <span>Housing</span></div>
+          <p>India's most trusted real estate platform since 2008.</p>
+          <div class="social-links"><a href="https://www.facebook.com" class="social-btn">f</a><a href="https://www.twitter.com" class="social-btn">𝕏</a><a href="https://www.linked.com" class="social-btn">in</a><a href="https://www.youtube.com" class="social-btn">▶</a></div></div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="service.html">Properties</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="service.html">Buy Property</a></li>
+            <li><a href="service.html">Sell Property</a></li>
+            <li><a href="service.html">Rent &amp; Lease</a></li>
+            <li><a href="service.html">Home Loans</a></li>
+            <li><a href="service.html">Legal Services</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <div class="footer-contact-item"><span class="icon">📍</span><span>Plot 42, Satya Nagar, Bhubaneswar — 751007</span></div>
+          <div class="footer-contact-item"><span class="icon">📞</span><span>+91 98765 43210</span></div>
+          <div class="footer-contact-item"><span class="icon">📧</span><span>info@compasshousing.in</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Compass Housing Society. All rights reserved.</span>
+        <span style="display:flex;gap:1rem;"><a href="#">Privacy</a><a href="#">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+// ========================  NO LEADING SPACES - COMPLETE SOLUTION ========================
+// This script ensures that NOT A SINGLE leading space is allowed in any input field.
+// Real-time blocking, paste cleaning, blur trimming, and submission sanitation.
+
+(function() {
+  // Helper: remove leading spaces (only from start)
+  const removeLeadingSpaces = (str) => str.replace(/^\s+/, '');
+  
+  // Helper: strip all spaces (for email/phone/password)
+  const stripAllSpaces = (str) => str.replace(/\s/g, '');
+  
+  // DOM elements
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const phoneInput = document.getElementById('phone');
+  const passwordInput = document.getElementById('password');
+  const confirmInput = document.getElementById('confirm');
+  const form = document.getElementById('registerForm');
+  
+  // Error setter
+  function setError(id, msg) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.textContent = msg;
+      el.classList.toggle('active', !!msg);
+    }
+  }
+  
+  // ---------- VALIDATION RULES (leading spaces already prevented, but double-check) ----------
+  function validateName(value) {
+    if (value.startsWith(' ')) return "Name cannot start with space";
+    const trimmed = value.trim();
+    if (!trimmed) return "Full name is required";
+    if (trimmed.length < 2) return "Name must be at least 2 characters";
+    if (trimmed.length > 50) return "Name must be less than 50 characters";
+    if (!/^[A-Za-z]+( [A-Za-z]+)*$/.test(trimmed)) return "Only letters and single spaces allowed";
+    if (trimmed.includes('  ')) return "Only single spaces allowed between names";
+    return "";
+  }
+  
+  function validateEmail(value) {
+    if (value.startsWith(' ')) return "Email cannot start with space";
+    const cleaned = value.trim();
+    if (!cleaned) return "Email is required";
+    if (/\s/.test(cleaned)) return "Email cannot contain spaces";
+    const emailRegex = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(cleaned)) return "Enter a valid email address (e.g., name@domain.com)";
+    if (!/\.com$/i.test(cleaned)) return "Email must end with .com";
+    return "";
+  }
+  
+  function validatePhone(value) {
+    if (value.startsWith(' ')) return "Phone cannot start with space";
+    const digits = value.replace(/\D/g, '');
+    if (!digits) return "Phone number is required";
+    if (digits.length !== 10) return "Enter a valid 10-digit phone number";
+    if (!/^[6-9]/.test(digits)) return "Mobile number must start with 6,7,8 or 9";
+    return "";
+  }
+  
+  function validatePassword(value) {
+    if (value.startsWith(' ')) return "Password cannot start with space";
+    if (!value) return "Password is required";
+    if (value.length < 8) return "Password must be at least 8 characters";
+    if (/\s/.test(value)) return "Password cannot contain spaces";
+    if (!/[A-Z]/.test(value)) return "Must include at least one uppercase letter";
+    if (!/[a-z]/.test(value)) return "Must include at least one lowercase letter";
+    if (!/[0-9]/.test(value)) return "Must include at least one number";
+    if (!/[!@#$%^&*]/.test(value)) return "Must include one special character (!@#$%^&*)";
+    return "";
+  }
+  
+  function validateConfirm(confirmVal, passVal) {
+    if (confirmVal.startsWith(' ')) return "Confirm password cannot start with space";
+    if (!confirmVal) return "Please confirm your password";
+    if (confirmVal !== passVal) return "Passwords do not match";
+    return "";
+  }
+  
+  // Global validation & UI update
+  function validateAll() {
+    const nameVal = nameInput ? nameInput.value : '';
+    const emailVal = emailInput ? emailInput.value : '';
+    const phoneVal = phoneInput ? phoneInput.value : '';
+    const passVal = passwordInput ? passwordInput.value : '';
+    const confirmVal = confirmInput ? confirmInput.value : '';
+    
+    const nameErr = validateName(nameVal);
+    const emailErr = validateEmail(emailVal);
+    const phoneErr = validatePhone(phoneVal);
+    const passErr = validatePassword(passVal);
+    const confirmErr = validateConfirm(confirmVal, passVal);
+    
+    setError('nameErr', nameErr);
+    setError('emailErr', emailErr);
+    setError('phoneErr', phoneErr);
+    setError('passErr', passErr);
+    setError('confirmErr', confirmErr);
+    
+    return !(nameErr || emailErr || phoneErr || passErr || confirmErr);
+  }
+  
+  // ========== ADVANCED INPUT SANITIZATION: BLOCK LEADING SPACES INSTANTLY ==========
+  function setupNoLeadingSpaces(input, fieldType = 'default') {
+    if (!input) return;
+    
+    // Handler: instantly remove any leading spaces and apply field-specific restrictions
+    const sanitizeInput = (e) => {
+      let originalValue = input.value;
+      let newValue = originalValue;
+      let modified = false;
+      
+      // 1. Remove leading spaces (CRITICAL)
+      if (newValue.startsWith(' ')) {
+        newValue = removeLeadingSpaces(newValue);
+        modified = true;
+      }
+      
+      // 2. Field-specific sanitization
+      if (fieldType === 'name') {
+        // Only letters and single spaces, no multiple spaces
+        let cleaned = newValue.replace(/[^A-Za-z ]/g, '');
+        cleaned = cleaned.replace(/\s{2,}/g, ' ');
+        // Also ensure no leading space again after cleaning
+        if (cleaned.startsWith(' ')) cleaned = removeLeadingSpaces(cleaned);
+        if (cleaned !== newValue) {
+          newValue = cleaned;
+          modified = true;
+        }
+      } 
+      else if (fieldType === 'email') {
+        // No spaces anywhere
+        const noSpaces = stripAllSpaces(newValue);
+        if (noSpaces !== newValue) {
+          newValue = noSpaces;
+          modified = true;
+        }
+      }
+      else if (fieldType === 'phone') {
+        // digits only, no spaces
+        const digitsOnly = newValue.replace(/\D/g, '');
+        if (digitsOnly !== newValue) {
+          newValue = digitsOnly;
+          modified = true;
+        }
+      }
+      else if (fieldType === 'password') {
+        // No spaces allowed anywhere in password
+        const noSpaces = stripAllSpaces(newValue);
+        if (noSpaces !== newValue) {
+          newValue = noSpaces;
+          modified = true;
+        }
+      }
+      
+      if (modified) {
+        const cursorPos = input.selectionStart;
+        input.value = newValue;
+        // Adjust cursor position (roughly keep position or move to end if needed)
+        const newCursor = Math.min(cursorPos, newValue.length);
+        input.setSelectionRange(newCursor, newCursor);
+        // trigger validation after sanitization
+        validateAll();
+      }
+    };
+    
+    // Block space key at the very beginning (first character)
+    const preventLeadingSpaceKey = (e) => {
+      if (e.key === ' ' && input.selectionStart === 0) {
+        e.preventDefault();
+        return false;
+      }
+      // For name: prevent consecutive spaces
+      if (fieldType === 'name' && e.key === ' ') {
+        const val = input.value;
+        const cursorPos = input.selectionStart;
+        if (cursorPos > 0 && val[cursorPos - 1] === ' ') {
+          e.preventDefault();
+          return false;
+        }
+      }
+      // For email, phone, password block space entirely
+      if ((fieldType === 'email' || fieldType === 'phone' || fieldType === 'password') && e.key === ' ') {
+        e.preventDefault();
+        return false;
+      }
+    };
+    
+    // Paste handler: clean pasted content from any leading spaces and unwanted chars
+    const handlePaste = (e) => {
+      e.preventDefault();
+      let pastedText = (e.clipboardData || window.clipboardData).getData('text');
+      if (!pastedText) return;
+      
+      let processed = pastedText;
+      // Remove leading spaces
+      processed = removeLeadingSpaces(processed);
+      
+      if (fieldType === 'name') {
+        processed = processed.replace(/[^A-Za-z ]/g, '');
+        processed = processed.replace(/\s{2,}/g, ' ');
+        processed = removeLeadingSpaces(processed);
+      } 
+      else if (fieldType === 'email') {
+        processed = stripAllSpaces(processed);
+      }
+      else if (fieldType === 'phone') {
+        processed = processed.replace(/\D/g, '');
+      }
+      else if (fieldType === 'password') {
+        processed = stripAllSpaces(processed);
+      }
+      
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      const currentVal = input.value;
+      const newVal = currentVal.slice(0, start) + processed + currentVal.slice(end);
+      input.value = newVal;
+      const newCursor = start + processed.length;
+      input.setSelectionRange(newCursor, newCursor);
+      validateAll();
+    };
+    
+    // Blur: final cleanup - remove any trailing/leading spaces and format
+    const handleBlur = () => {
+      let val = input.value;
+      if (fieldType === 'name') {
+        val = removeLeadingSpaces(val);
+        val = val.trim();
+        val = val.replace(/\s{2,}/g, ' ');
+        input.value = val;
+      } 
+      else if (fieldType === 'email') {
+        val = stripAllSpaces(val);
+        val = val.trim().toLowerCase();
+        input.value = val;
+      }
+      else if (fieldType === 'phone') {
+        val = val.replace(/\D/g, '');
+        input.value = val;
+      }
+      else if (fieldType === 'password') {
+        val = stripAllSpaces(val);
+        input.value = val;
+      }
+      validateAll();
+    };
+    
+    // Attach events
+    input.addEventListener('input', sanitizeInput);
+    input.addEventListener('keydown', preventLeadingSpaceKey);
+    input.addEventListener('paste', handlePaste);
+    input.addEventListener('blur', handleBlur);
+  }
+  
+  // Apply to each field with specific types
+  if (nameInput) setupNoLeadingSpaces(nameInput, 'name');
+  if (emailInput) setupNoLeadingSpaces(emailInput, 'email');
+  if (phoneInput) setupNoLeadingSpaces(phoneInput, 'phone');
+  if (passwordInput) setupNoLeadingSpaces(passwordInput, 'password');
+  if (confirmInput) setupNoLeadingSpaces(confirmInput, 'password'); // confirm shares password rules (no spaces)
+  
+  // Additional confirm password real-time comparison sync
+  if (confirmInput && passwordInput) {
+    const syncConfirm = () => {
+      if (confirmInput.value !== passwordInput.value || confirmInput.value.startsWith(' ')) {
+        validateAll();
+      } else {
+        validateAll();
+      }
+    };
+    passwordInput.addEventListener('input', syncConfirm);
+    confirmInput.addEventListener('input', syncConfirm);
+  }
+  
+  // ========== SUBMIT HANDLER ==========
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Final aggressive sanitization before submission (remove ANY leading spaces again)
+      if (nameInput) {
+        let v = nameInput.value;
+        v = removeLeadingSpaces(v);
+        v = v.trim();
+        v = v.replace(/\s{2,}/g, ' ');
+        nameInput.value = v;
+      }
+      if (emailInput) {
+        let v = emailInput.value;
+        v = stripAllSpaces(v);
+        v = v.trim().toLowerCase();
+        emailInput.value = v;
+      }
+      if (phoneInput) {
+        let v = phoneInput.value;
+        v = v.replace(/\D/g, '');
+        phoneInput.value = v;
+      }
+      if (passwordInput) {
+        let v = passwordInput.value;
+        v = stripAllSpaces(v);
+        passwordInput.value = v;
+      }
+      if (confirmInput) {
+        let v = confirmInput.value;
+        v = stripAllSpaces(v);
+        confirmInput.value = v;
+      }
+      
+      const isValid = validateAll();
+      
+      if (isValid) {
+        // Save to localStorage
+        const userData = {
+          name: nameInput.value.trim(),
+          email: emailInput.value,
+          phone: phoneInput.value,
+          password: passwordInput.value,
+          registeredAt: new Date().toISOString()
+        };
+        localStorage.setItem('registeredUser', JSON.stringify(userData));
+        alert('✓ Registration successful! You can now login.');
+        // Optionally reset form? We'll keep data but success message is enough.
+        // form.reset();  (optional - uncomment if needed)
+      } else {
+        // scroll to first error
+        const firstError = document.querySelector('.error-text.active');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          // fallback
+          alert('Please fix the errors in the form.');
+        }
+      }
+    });
+  }
+  
+  // Initialize validation on page load
+  validateAll();
+  
+  // Theme toggle simple integration
+  const themeBtn = document.querySelector('[data-theme-toggle]');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+    });
+  }
+  
+})();
+</script>
+</body>
+</html>
